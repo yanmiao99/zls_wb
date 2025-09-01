@@ -1,21 +1,37 @@
 <template>
-  <div class="weibo-detail" v-if="weibo" @click="$emit('close')">
-    <div class="detail-container" @click.stop>
+  <div
+    class="weibo-detail"
+    v-if="weibo"
+    @click="$emit('close')">
+    <div
+      class="detail-container"
+      @click.stop>
       <!-- 头部导航 -->
       <div class="header">
-        <button class="back-btn" @click="$emit('close')">返回</button>
+        <button
+          class="back-btn"
+          @click="$emit('close')">
+          返回
+        </button>
         <div class="title">微博详情</div>
       </div>
 
       <!-- 用户信息 -->
       <div class="user-section">
-        <img :src="addImageProxy(weibo.user.avatar)" alt="头像" class="avatar" />
+        <img
+          :src="addImageProxy(weibo.user.avatar)"
+          alt="头像"
+          class="avatar" />
         <div class="user-info">
           <div class="username">{{ weibo.user.screen_name }}</div>
           <div class="meta">
             <span class="time">{{ weibo.created_at_formatted }}</span>
             <span class="source">{{ weibo.source }}</span>
-            <span class="location" v-if="weibo.region_name">{{ weibo.region_name }}</span>
+            <span
+              class="location"
+              v-if="weibo.region_name"
+              >{{ weibo.region_name }}</span
+            >
           </div>
         </div>
       </div>
@@ -25,20 +41,20 @@
         <div class="text-content">{{ weibo.text_raw }}</div>
 
         <!-- 图片展示 -->
-        <div class="images-section" v-if="weibo.pics && weibo.pics.length > 0">
+        <div
+          class="images-section"
+          v-if="weibo.pics && weibo.pics.length > 0">
           <div class="images-grid">
             <div
               class="image-item"
               v-for="(pic, index) in weibo.pics"
               :key="pic.pic_id"
-              @click="openImageViewer(index)"
-            >
+              @click="openImageViewer(index)">
               <img
                 :src="getImageUrl(pic, 'bmiddle')"
                 :alt="`图片${index + 1}`"
                 class="image"
-                @error="handleImageError($event, pic, 'bmiddle')"
-              />
+                @error="handleImageError($event, pic, 'bmiddle')" />
             </div>
           </div>
         </div>
@@ -65,27 +81,41 @@
     </div>
 
     <!-- 图片查看器 -->
-    <div class="image-viewer" v-if="showImageViewer" @click="closeImageViewer">
-      <div class="viewer-content" @click.stop>
-        <button class="close-btn" @click="closeImageViewer">×</button>
+    <div
+      class="image-viewer"
+      v-if="showImageViewer"
+      @click="closeImageViewer">
+      <div
+        class="viewer-content"
+        @click.stop>
+        <button
+          class="close-btn"
+          @click="closeImageViewer">
+          ×
+        </button>
         <div class="image-container">
           <img
             :src="getImageUrl(currentImage, 'largest')"
             :alt="`图片${currentImageIndex + 1}`"
             class="viewer-image"
-            @error="handleImageError($event, currentImage, 'largest')"
-          />
+            @error="handleImageError($event, currentImage, 'largest')" />
         </div>
-        <div class="image-nav" v-if="weibo.pics.length > 1">
-          <button class="nav-btn prev" @click="prevImage" :disabled="currentImageIndex === 0">
+        <div
+          class="image-nav"
+          v-if="weibo.pics.length > 1">
+          <button
+            class="nav-btn prev"
+            @click="prevImage"
+            :disabled="currentImageIndex === 0">
             ←
           </button>
-          <span class="image-counter"> {{ currentImageIndex + 1 }} / {{ weibo.pics.length }} </span>
+          <span class="image-counter">
+            {{ currentImageIndex + 1 }} / {{ weibo.pics.length }}
+          </span>
           <button
             class="nav-btn next"
             @click="nextImage"
-            :disabled="currentImageIndex === weibo.pics.length - 1"
-          >
+            :disabled="currentImageIndex === weibo.pics.length - 1">
             →
           </button>
         </div>
@@ -95,131 +125,135 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { addImageProxy } from '@/utils'
+import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { addImageProxy } from '@/utils';
 
 const props = defineProps({
   weibo: {
     type: Object,
     required: true,
   },
-})
+});
 
-defineEmits(['close'])
+defineEmits(['close']);
 
 // 防止滚动穿透
 onMounted(() => {
-  document.body.style.overflow = 'hidden'
-})
+  document.body.style.overflow = 'hidden';
+});
 
 onUnmounted(() => {
-  document.body.style.overflow = 'auto'
-})
+  document.body.style.overflow = 'auto';
+});
 
 // 图片查看器相关
-const showImageViewer = ref(false)
-const currentImageIndex = ref(0)
+const showImageViewer = ref(false);
+const currentImageIndex = ref(0);
 
 const currentImage = computed(() => {
-  return props.weibo.pics?.[currentImageIndex.value] || {}
-})
+  return props.weibo.pics?.[currentImageIndex.value] || {};
+});
 
 // 格式化数字显示
 const formatCount = (count) => {
-  if (count < 1000) return count.toString()
-  if (count < 10000) return (count / 1000).toFixed(1) + 'k'
-  return (count / 10000).toFixed(1) + 'w'
-}
+  if (count < 1000) return count.toString();
+  if (count < 10000) return (count / 1000).toFixed(1) + 'k';
+  return (count / 10000).toFixed(1) + 'w';
+};
 
 // 打开图片查看器
 const openImageViewer = (index) => {
-  currentImageIndex.value = index
-  showImageViewer.value = true
-  document.body.style.overflow = 'hidden'
-}
+  currentImageIndex.value = index;
+  showImageViewer.value = true;
+  document.body.style.overflow = 'hidden';
+};
 
 // 关闭图片查看器
 const closeImageViewer = () => {
-  showImageViewer.value = false
-  document.body.style.overflow = 'auto'
-}
+  showImageViewer.value = false;
+  document.body.style.overflow = 'auto';
+};
 
 // 上一张图片
 const prevImage = () => {
   if (currentImageIndex.value > 0) {
-    currentImageIndex.value--
+    currentImageIndex.value--;
   }
-}
+};
 
 // 下一张图片
 const nextImage = () => {
   if (currentImageIndex.value < props.weibo.pics.length - 1) {
-    currentImageIndex.value++
+    currentImageIndex.value++;
   }
-}
+};
 
 // 图片URL获取和容错处理
 const getImageUrl = (pic, size) => {
-  if (!pic) return ''
+  if (!pic) return '';
 
   // 根据size获取对应的URL
-  let url = ''
+  let url = '';
   switch (size) {
     case 'largest':
-      url = pic.largest_url || pic.large_url || pic.bmiddle_url || pic.thumbnail_url
-      break
+      url =
+        pic.largest_url ||
+        pic.large_url ||
+        pic.bmiddle_url ||
+        pic.thumbnail_url;
+      break;
     case 'large':
-      url = pic.large_url || pic.bmiddle_url || pic.thumbnail_url
-      break
+      url = pic.large_url || pic.bmiddle_url || pic.thumbnail_url;
+      break;
     case 'bmiddle':
-      url = pic.bmiddle_url || pic.thumbnail_url
-      break
+      url = pic.bmiddle_url || pic.thumbnail_url;
+      break;
     case 'thumbnail':
-      url = pic.thumbnail_url
-      break
+      url = pic.thumbnail_url;
+      break;
     default:
-      url = pic.bmiddle_url || pic.thumbnail_url
+      url = pic.bmiddle_url || pic.thumbnail_url;
   }
 
-  return addImageProxy(url)
-}
+  return addImageProxy(url);
+};
 
 // 图片加载失败处理
 const handleImageError = (event, pic, currentSize) => {
-  const img = event.target
+  const img = event.target;
 
   // 防止无限重试
   if (img.dataset.retryCount >= 3) {
-    console.warn('图片加载失败，已达到最大重试次数')
-    return
+    console.warn('图片加载失败，已达到最大重试次数');
+    return;
   }
 
-  img.dataset.retryCount = (parseInt(img.dataset.retryCount) || 0) + 1
+  img.dataset.retryCount = (parseInt(img.dataset.retryCount) || 0) + 1;
 
   // 降级策略：largest -> large -> bmiddle -> thumbnail
-  let nextSize = ''
+  let nextSize = '';
   switch (currentSize) {
     case 'largest':
-      nextSize = 'large'
-      break
+      nextSize = 'large';
+      break;
     case 'large':
-      nextSize = 'bmiddle'
-      break
+      nextSize = 'bmiddle';
+      break;
     case 'bmiddle':
-      nextSize = 'thumbnail'
-      break
+      nextSize = 'thumbnail';
+      break;
     default:
-      console.warn('所有图片尺寸都加载失败')
-      return
+      console.warn('所有图片尺寸都加载失败');
+      return;
   }
 
   // 尝试加载下一个尺寸的图片
-  const newUrl = getImageUrl(pic, nextSize)
+  const newUrl = getImageUrl(pic, nextSize);
   if (newUrl && newUrl !== img.src) {
-    console.log(`图片加载失败，尝试加载${nextSize}尺寸:`, newUrl)
-    img.src = newUrl
+    console.log(`图片加载失败，尝试加载${nextSize}尺寸:`, newUrl);
+    img.src = newUrl;
   }
-}
+};
 </script>
 
 <style scoped lang="less">
@@ -248,7 +282,7 @@ const handleImageError = (event, pic, currentSize) => {
     max-width: 600px;
     width: 100%;
     max-height: 90vh;
-    overflow: hidden;
+    overflow: scroll;
     box-shadow: 0 8px 32px rgba(147, 112, 219, 0.2);
     border: 1px solid rgba(216, 191, 216, 0.3);
 

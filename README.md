@@ -21,7 +21,7 @@
 - **状态管理**: Pinia
 - **样式预处理**: Less
 - **代码规范**: ESLint + Prettier
-- **包管理器**: Bun
+- **包管理器**: PNPM
 - **日期处理**: Day.js
 
 ## 📦 安装与使用
@@ -29,25 +29,25 @@
 ### 环境要求
 
 - Node.js >= 20.19.0 或 >= 22.12.0
-- Bun (推荐) 或 npm/yarn
+- PNPM (推荐) 或 npm/yarn
 
 ### 克隆项目
 
 ```bash
 git clone <repository-url>
-cd zls_wb
+cd zls_wb_project
 ```
 
 ### 安装依赖
 
 ```bash
-bun install
+pnpm install
 ```
 
 ### 开发环境运行
 
 ```bash
-bun dev
+pnpm dev
 ```
 
 应用将在 `http://localhost:5173` 启动
@@ -55,23 +55,13 @@ bun dev
 ### 生产环境构建
 
 ```bash
-bun run build
+pnpm run build
 ```
 
 ### 预览构建结果
 
 ```bash
-bun preview
-```
-
-### 代码检查和格式化
-
-```bash
-# ESLint 检查并自动修复
-bun lint
-
-# Prettier 格式化代码
-bun run format
+pnpm preview
 ```
 
 ## 📁 项目结构
@@ -80,7 +70,7 @@ bun run format
 zls_wb/
 ├── public/                 # 静态资源
 │   ├── data.json          # 本地数据备份
-│   └── favicon.ico        # 网站图标
+│   └── favicon.svg        # 网站图标
 ├── src/
 │   ├── components/        # 组件目录
 │   │   ├── BackToTop.vue  # 返回顶部组件
@@ -95,8 +85,6 @@ zls_wb/
 │   └── main.js            # 入口文件
 ├── .editorconfig          # 编辑器配置
 ├── .gitignore             # Git 忽略文件
-├── .prettierrc.json       # Prettier 配置
-├── eslint.config.js       # ESLint 配置
 ├── package.json           # 项目配置
 ├── vite.config.js         # Vite 配置
 └── README.md              # 项目说明
@@ -143,17 +131,8 @@ zls_wb/
 
 - 使用 Composition API 编写组件
 - 遵循 Vue 3 最佳实践
-- 统一的代码风格 (ESLint + Prettier)
 - 组件化开发思想
 - 响应式设计原则
-
-## 📄 许可证
-
-MIT License
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
 
 ---
 
